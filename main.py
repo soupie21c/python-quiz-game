@@ -11,11 +11,15 @@ class Quiz:
     def check_answer(self, user_answer):
         return user_answer == self.answer    
 
-test_quiz = Quiz("디자인 4원칙이 아닌 것은?", ["대비", "반복", "정렬", "채도"],4)
-test_quiz.display_question()
-print(test_quiz.check_answer(4))
-print(test_quiz.check_answer(2))
-
+quizzes = [  
+    Quiz("디자인 4원칙이 아닌 것?", ["대비", "반복", "정렬", "채도"], 4),
+    Quiz("빨강의 보색은?", ["파랑", "초록", "노랑", "보라"], 2),
+    Quiz("웹에서 기본 글자 크기로 많이 쓰는 값은?", ["10px", "12px", "16px", "24px"], 3),
+    Quiz("RGB에서 G는 무슨 색?", ["회색", "초록", "금색", "남색"], 2),
+    Quiz("여백을 뜻하는 디자인 용어는?", ["패딩", "그리드", "커닝", "레이어"], 1),
+]
+for quiz in quizzes:
+    quiz.display_question()
 while True:
     print("========================")
     print("   🎯 파이썬 퀴즈 게임")
