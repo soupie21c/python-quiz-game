@@ -1,3 +1,21 @@
+class Quiz:
+    def __init__(self, question, choices, answer):
+        self.question = question
+        self.choices = choices
+        self.answer = answer
+
+    def display_question(self):
+        print(self.question)
+        for i, choice in enumerate(self.choices, 1):
+            print(f"  {i}. {choice}")
+    def check_answer(self, user_answer):
+        return user_answer == self.answer    
+
+test_quiz = Quiz("디자인 4원칙이 아닌 것은?", ["대비", "반복", "정렬", "채도"],4)
+test_quiz.display_question()
+print(test_quiz.check_answer(4))
+print(test_quiz.check_answer(2))
+
 while True:
     print("========================")
     print("   🎯 파이썬 퀴즈 게임")
