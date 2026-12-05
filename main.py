@@ -8,8 +8,10 @@ while True:
     print("4. 점수 확인")
     print("5. 종료")
 
-    choice = input("원하는 메뉴 번호를...입력하세요 (1~5): ").strip()
-    if choice == "5":
+    choice = input("원하는 메뉴 번호를 입력하세요 (1~5): ").strip()
+    if choice == "":
+        print("번호를 입력하지 않았어요. 1~5 중 하나를 입력해주세요")
+    elif choice == "5":
         print("게임을 종료합니다")
         break
     elif choice == "1":
