@@ -7,8 +7,11 @@ while True:
     print("3. 퀴즈 목록")
     print("4. 점수 확인")
     print("5. 종료")
-
-    choice = input("원하는 메뉴 번호를 입력하세요 (1~5): ").strip()
+    try:
+        choice = input("원하는 메뉴 번호를 입력하세요 (1~5): ").strip()
+    except (KeyboardInterrupt, EOFError):
+        print("\n게임을 종료합니다")
+        break
     if choice == "":
         print("번호를 입력하지 않았어요. 1~5 중 하나를 입력해주세요")
     elif choice == "5":
