@@ -20,6 +20,8 @@ quizzes = [
     Quiz("여백을 뜻하는 디자인 용어는?", ["패딩", "그리드", "커닝", "레이어"], 1),
 ]
 
+best_score = 0
+
 while True:
     print("========================")
     print("   🎯 파이썬 퀴즈 게임")
@@ -38,8 +40,9 @@ while True:
         print("번호를 입력하지 않았어요. 1~5 중 하나를 입력해주세요")
     elif choice == "5":
         print("게임을 종료합니다")
-        break
+        break   
     elif choice == "1":
+        correct = 0
         for quiz in quizzes:
             quiz.display_question()
             while True:
@@ -49,8 +52,13 @@ while True:
                 print("1~4 사이 숫자를 입력해주세요")
             if quiz.check_answer(int(user_input)):
                 print("정답입니다! ⭕")
+                correct += 1
             else:
                 print(f"틀렸어요. 정답은 {quiz.answer}번이에요 ❌")
+        print(f"\n🎯 결과: {len(quizzes)}문제 중 {correct}개 정답!")
+        if correct > best_score:
+            best_score = correct
+            print("🏆 최고 점수 갱신!")
     elif choice == "2":
         question = input("문제를 입력하세요: ").strip()
         choices = []
@@ -72,6 +80,9 @@ while True:
             for i, quiz in enumerate(quizzes, 1):
                 print(f"{i}. {quiz.question}")    
     elif choice == "4":
-        print("점수 확인 중입니다")
+        if best_score == 0:
+            print("아직 기록이 없어요. 1번에서 퀴즈를 풀어보세요!")
+        else:
+            print(f"🏆 최고 점수: {best_score}개 정답")        
     else:
         print("1~5 사이 번호를 입력해주세요")
