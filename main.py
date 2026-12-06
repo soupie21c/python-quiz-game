@@ -52,7 +52,18 @@ while True:
             else:
                 print(f"틀렸어요. 정답은 {quiz.answer}번이에요 ❌")
     elif choice == "2":
-        print("퀴즈 추가 중입니다")
+        question = input("문제를 입력하세요: ").strip()
+        choices = []
+        for i in range(1, 5):
+            choice_text = input(f"보기 {i}번: ").strip()
+            choices.append(choice_text)
+        while True:
+            answer = unicodedata.normalize("NFKC", input("정답 번호 (1~4): ")).strip()
+            if answer in ["1", "2", "3", "4"]:
+                break
+            print("1~4 사이 숫자를 입력해주세요")
+        quizzes.append(Quiz(question, choices, int(answer)))
+        print("퀴즈가 추가되었어요! ✅")
     elif choice == "3":
         print("퀴즈 목록 중입니다")
     elif choice == "4":
