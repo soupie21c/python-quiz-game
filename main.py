@@ -1,7 +1,7 @@
-import json  # ← 새로
+import json  
 import unicodedata
 
-STATE_FILE = "state.json"  # ← 새로
+STATE_FILE = "state.json"  
 
 
 class Quiz:
@@ -29,12 +29,12 @@ class QuizGame:
             Quiz("여백을 뜻하는 디자인 용어는?", ["패딩", "그리드", "커닝", "레이어"], 1),
         ]
         self.best_score = 0
-        self.load_state()  # ← 새로
+        self.load_state()  
 
     def get_input(self, message):
         return unicodedata.normalize("NFKC", input(message)).strip()
 
-    def load_state(self):  # ← 새로 (불러오기)
+    def load_state(self):
         try:
             with open(STATE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -49,7 +49,7 @@ class QuizGame:
         except (json.JSONDecodeError, KeyError, TypeError):
             print("⚠️ 저장 파일이 손상되어 기본 퀴즈로 시작해요")
 
-    def save_state(self):  # ← 새로 (저장하기)
+    def save_state(self):
         data = {"quizzes": [], "best_score": self.best_score}
         for quiz in self.quizzes:
             data["quizzes"].append({
@@ -88,7 +88,7 @@ class QuizGame:
         if correct > self.best_score:
             self.best_score = correct
             print("🏆 최고 점수 갱신!")
-            self.save_state()  # ← 새로
+            self.save_state()  
 
     def add_quiz(self):
         while True:
@@ -111,7 +111,7 @@ class QuizGame:
             print("1~4 사이 숫자를 입력해주세요")
         self.quizzes.append(Quiz(question, choices, int(answer)))
         print("퀴즈가 추가되었어요! ✅")
-        self.save_state()  # ← 새로
+        self.save_state()  
 
     def show_list(self):
         if len(self.quizzes) == 0:
