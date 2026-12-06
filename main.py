@@ -1,3 +1,4 @@
+import unicodedata
 class Quiz:
     def __init__(self, question, choices, answer):
         self.question = question
@@ -18,8 +19,7 @@ quizzes = [
     Quiz("RGB에서 G는 무슨 색?", ["회색", "초록", "금색", "남색"], 2),
     Quiz("여백을 뜻하는 디자인 용어는?", ["패딩", "그리드", "커닝", "레이어"], 1),
 ]
-for quiz in quizzes:
-    quiz.display_question()
+
 while True:
     print("========================")
     print("   🎯 파이썬 퀴즈 게임")
@@ -30,7 +30,7 @@ while True:
     print("4. 점수 확인")
     print("5. 종료")
     try:
-        choice = input("원하는 메뉴 번호를 입력하세요 (1~5): ").strip()
+        choice = unicodedata.normalize("NFKC", input("원하는 메뉴 번호를 입력하세요 (1~5): ")).strip()
     except (KeyboardInterrupt, EOFError):
         print("\n게임을 종료합니다")
         break
@@ -40,7 +40,17 @@ while True:
         print("게임을 종료합니다")
         break
     elif choice == "1":
-        print("퀴즈 풀기는 준비 중입니다")
+        for quiz in quizzes:
+            quiz.display_question()
+            while True:
+                user_input = unicodedata.normalize("NFKC", input("정답 번호를 입력하세요 (1~4): ")).strip()
+                if user_input in ["1", "2", "3", "4"]:
+                    break
+                print("1~4 사이 숫자를 입력해주세요")
+            if quiz.check_answer(int(user_input)):
+                print("정답입니다! ⭕")
+            else:
+                print(f"틀렸어요. 정답은 {quiz.answer}번이에요 ❌")
     elif choice == "2":
         print("퀴즈 추가 중입니다")
     elif choice == "3":
@@ -49,4 +59,3 @@ while True:
         print("점수 확인 중입니다")
     else:
         print("1~5 사이 번호를 입력해주세요")
-       
