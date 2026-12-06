@@ -65,7 +65,12 @@ while True:
         quizzes.append(Quiz(question, choices, int(answer)))
         print("퀴즈가 추가되었어요! ✅")
     elif choice == "3":
-        print("퀴즈 목록 중입니다")
+        if len(quizzes) == 0:
+            print("등록된 퀴즈가 없어요")
+        else:
+            print(f"📋 등록된 퀴즈 ({len(quizzes)}개)")
+            for i, quiz in enumerate(quizzes, 1):
+                print(f"{i}. {quiz.question}")    
     elif choice == "4":
         print("점수 확인 중입니다")
     else:
